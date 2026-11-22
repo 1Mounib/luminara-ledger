@@ -209,8 +209,11 @@ export async function cloudSaveSetting(key, value, by) {
   return (await rest('POST', 'ai_settings', { key, ...body }))[0];
 }
 /** Numbers only. "return=minimal" because only an admin may read the rows back. */
+const RUN_COLUMNS = ['return_id', 'agent', 'engine', 'ms', 'ok', 'fallback', 'steps', 'grounded', 'rejected', 'agreed', 'disagreed', 'prompt_version'];
 export async function cloudLogRuns(rows) {
-  if (rows.length) await rest('POST', 'ai_runs', rows, { prefer: 'return=minimal' });
+  // The database takes several rows in one request only when every row has exactly the same keys
+  const same = rows.map((r) => Object.fromEntries(RUN_COLUMNS.map((k) => [k, r[k] ?? null])));
+  if (same.length) await rest('POST', 'ai_runs', same, { prefer: 'return=minimal' });
 }
 export async function cloudListRuns(limit = 1000) {
   return rest('GET', `ai_runs?select=*&order=at.desc&limit=${limit}`);

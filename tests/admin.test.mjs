@@ -181,6 +181,8 @@ test('monitoring rows hold numbers only, and the dashboard maths is right', () =
   assert.equal(rows.at(-1).agent, 'coordinator');
   const allowed = new Set(['return_id', 'agent', 'engine', 'ms', 'ok', 'fallback', 'steps', 'grounded', 'rejected', 'agreed', 'disagreed', 'prompt_version']);
   for (const r of rows) for (const k of Object.keys(r)) assert.ok(allowed.has(k), `unexpected field ${k}`);
+  // every row is sent with the same columns (the database refuses a batch whose rows differ)
+  assert.match(readFileSync(new URL('../public/js/cloud.js', import.meta.url), 'utf8'), /RUN_COLUMNS\.map/);
   assert.doesNotMatch(JSON.stringify(rows), /98,500|PII|Gross/);
 
   // cloud was wanted but not used -> counted as a fall-back
