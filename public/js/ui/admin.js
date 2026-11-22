@@ -146,7 +146,7 @@ function renderConnectors() {
   $('#connectorTable').innerHTML = html`
     <thead><tr><th>Connector</th><th>What it does</th>${raw(GROUPS.map((g) => `<th class="c">${g.label}</th>`).join(''))}</tr></thead>
     <tbody>${raw(CONNECTORS.map((c) => html`<tr>
-      <td><b>${c.name}</b><small><code>${c.id}</code> · ${c.kind === 'source' ? 'data source' : 'tool'}${c.mcp ? '' : ' · uses personal data, never offered by MCP'}</small></td>
+      <td><b>${c.name}</b><small><code>${c.id}</code>, ${c.kind === 'source' ? 'data source' : 'tool'}${c.mcp ? '' : '; uses personal data, never offered by MCP'}</small></td>
       <td>${c.description}</td>
       ${raw(GROUPS.map((g) => (c.agents.includes(g.key)
         ? `<td class="c"><input type="checkbox" data-group="${g.key}" data-id="${c.id}" ${on(g.key, c.id) ? 'checked' : ''} aria-label="${escapeHtml(`${c.name} for ${g.label}`)}"></td>`

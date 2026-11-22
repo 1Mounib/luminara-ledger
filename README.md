@@ -1,7 +1,7 @@
 # TaxMate: Capstone 2 build
 
 **Sovereign dual-engine AI tax assistant.** This release covers Use Case 1: a salaried employee claiming work-from-home deductions.
-NIT3004 IT Capstone Project 2, Victoria University · TaxMate Development team.
+NIT3004 IT Capstone Project 2, Victoria University. Built by Mounib Abdosh and Aditya Raturi.
 
 > Student prototype. It gives estimates only, it isn't tax advice, and it isn't connected to the ATO. All sample documents are fictional.
 
@@ -11,12 +11,12 @@ NIT3004 IT Capstone Project 2, Victoria University · TaxMate Development team.
 
 1. **Upload** an income statement, a WFH timesheet (CSV), receipts and bills. PDFs, CSVs and receipt photos all work.
 2. **Engine A (inside the browser)** reads every line along with its position on the page. It then masks the TFN, ABN, name, address, email, phone and account numbers, replacing them with tokens like `<PII_TFN_1>`.
-3. **Engine B (cloud AI on Google Gemini or Groq)** runs five specialist agents in parallel. They see only the masked text.
+3. **Engine B (cloud AI on Google Gemini)** runs the AI agents: a Triage Agent works out what each document is, then five specialist agents read the documents routed to them, in parallel. They see only the masked text.
 4. **The coordinator** checks every AI number against the source line it cites (the hallucination guard), and compares it with the on-device rules.
 5. **The deterministic tax engine** does all the maths: the 2025-26 brackets, Medicare levy, LITO, the 70c/hour fixed rate, and decline in value.
 6. **The accountant** reviews the result side by side with the source documents, overrides values (a justification is required), and signs off. Every action goes into a **hash-chained audit ledger**.
 
-**Accounts:** taxpayers and accountants sign in with real accounts (Supabase Auth, Sydney region). Row Level Security decides who sees what: taxpayers see only their own return, and accountants see the practice's queue. Becoming an accountant needs a practice code. The database stores masked data only. The original files and the real names, TFN and so on stay encrypted on the taxpayer's device. There is also an **Offline demo** tab (no account, this browser only).
+**Accounts:** taxpayers and accountants sign in with real accounts (Supabase Auth, Sydney region). Row Level Security decides who sees what: taxpayers see only their own return, and accountants see the practice's queue. Becoming an accountant needs a practice code. The database stores masked data only. The original files and the real names, TFN and so on stay encrypted on the taxpayer's device. There is also a **Try a demo** tab (no account, this browser only).
 
 **Sovereign Mode** (the toggle in the top bar) keeps all AI on the device: no document text goes to the cloud AI.
 
@@ -33,6 +33,7 @@ TaxMate supports a registered tax agent; it doesn't replace one. The AI agents d
 | Tax Compliance Agent | Flags what the ATO would question and scores audit risk |
 | Coordinator | Checks every AI value against its source line and against the on-device rules |
 | Review Agent (accountant) | Uses tools (read a document, re-run the rules engine "what if", look up an ATO rule) to recommend approve, adjust or ask the client, with a draft message |
+| Copilot | Answers the taxpayer's questions in plain English from the masked figures and checked ATO rules |
 
 ## Admin settings (added 16 Nov 2026)
 
@@ -65,7 +66,7 @@ public/                  the website (served as-is, no build step)
     localAgents.js       the agents as on-device rules (Sovereign Mode + fallback)
     reviewAgent.js       the accountant's tool-using Review Agent
     connectors.js        the tools each agent may use (switched on/off by the admin)
-    monitoring.js        AI performance rows and dashboard numbers
+    monitoring.js        AI run rows and the numbers on the AI performance tab
     coordinator.js       merges cloud + local results, hallucination guard
     taxEngine.js         deterministic tax calculation
     auditLedger.js       tamper-evident SHA-256 hash chain
@@ -85,6 +86,7 @@ lib/aiConfig.js          reads the admin's instructions and connectors from the 
 supabase/schema.sql      the database: tables, security rules, hash-chained audit log
 supabase/admin.sql       admin tables: prompt versions, settings, AI runs (run after schema.sql)
 supabase/test-security.sh 17 attack tests for the security rules (run on a local Postgres)
+supabase/test-admin-security.sh 20 attack tests for the admin tables
 public/js/cloud.js       sign-in and database calls (plain fetch, no library)
 public/js/config.js      Supabase URL + publishable key (public by design)
 tests/                   automated tests (node --test)
@@ -109,7 +111,7 @@ npm install      (once - installs pdf.js for the document test)
 npm test
 ```
 
-There are 43 tests, plus 17 database security tests in `supabase/test-security.sh` and 20 for the admin tables. They cover the admin features (prompt versions and defaults, connectors, the MCP server, monitoring maths),  the tax engine against hand-worked ATO examples, PII masking, the full sample pipeline (which must give exactly $806.68 in deductions and a $400.24 refund), audit-ledger tamper detection, and the hallucination guard.
+There are 43 tests, plus 17 database security tests in `supabase/test-security.sh` and 20 for the admin tables. They cover the admin features (prompt versions and defaults, connectors, the MCP server, monitoring maths), the tax engine against hand-worked ATO examples, PII masking, the full sample pipeline (which must give exactly $806.68 in deductions and a $400.24 refund), audit-ledger tamper detection, and the hallucination guard.
 
 ## Deploy
 

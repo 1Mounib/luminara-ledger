@@ -1,16 +1,16 @@
 # Deploying TaxMate (free)
 
-You need two free accounts: **GitHub**, which stores the code, and **Vercel**, which hosts the website. A **Groq** key is optional; it turns on the cloud AI.
+You need two free accounts: **GitHub**, which stores the code, and **Vercel**, which hosts the website. A **Google Gemini** key is optional; it turns on the cloud AI.
 
 ## 1. Put the code on GitHub
-1. Create a private repository called `TaxMate`.
+1. Create a private repository (ours is `1Mounib/luminara-ledger`).
 2. Upload the project files, keeping the folder structure.
 
 ## 2. Publish with Vercel
 1. Go to **vercel.com** and choose **Sign up**, then **Continue with GitHub**. Pick the free **Hobby** plan.
-2. Click **Add New... → Project**, then **Import** next to `Taxmate`.
+2. Click **Add New... → Project**, then **Import** next to the repository.
 3. Leave the settings as they are. Framework Preset is **Other**, and there's no build command.
-4. Click **Deploy**. About 30 seconds later you get a link like `TaxMate-xxxx.vercel.app`.
+4. Click **Deploy**. About 30 seconds later you get a link like `luminara-ledger.vercel.app`.
 
 The site works now, using the on-device agents.
 
@@ -23,7 +23,7 @@ The site works now, using the on-device agents.
    - Click **Save**
 3. Go to **Deployments**, click **...** on the latest one, and choose **Redeploy**.
 4. Check it works by opening `https://<your-site>/api/health?ping=1`. It should show `"ping": {"ok": true, ...}`.
-5. In the app, the status line in panel 1 should say *"Dual-engine - masked data to Google Gemini"*.
+5. In the app, the status line in panel 1 should say *"AI: Google Gemini, sees hidden-detail text only"*.
 
 ## 4. Turn on accounts and the shared database (Supabase, free)
 1. Create a free project at **supabase.com** with the region set to **Sydney**.
@@ -50,7 +50,7 @@ What is stored where:
 1. At **console.cloud.google.com**, create a project, then search for **Gmail API** and click **Enable**.
 2. Open **Google Auth Platform** and click **Get started**. Use **External** for the audience. Under **Audience**, add **Test users**: only these people can use the import while the app is in testing.
 3. Under **Data Access**, add the scope `https://www.googleapis.com/auth/gmail.readonly`.
-4. Under **Clients**, create a **Web application** client with the authorised JavaScript origin `https://TaxMate-ledger.vercel.app`.
+4. Under **Clients**, create a **Web application** client with the authorised JavaScript origin `https://luminara-ledger.vercel.app`.
 5. Put the **Client ID** (public) in `public/js/config.js` as `GOOGLE_CLIENT_ID`. No client secret is needed.
 
 How it works: Google's pop-up asks for read-only access. The browser then searches Gmail directly and downloads only the attachments the user ticks, and the access is revoked straight after. Emails never pass through our server, the database or the AI.

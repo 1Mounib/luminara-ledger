@@ -1,10 +1,10 @@
 # Capstone 1 requirements → Capstone 2 build
 
-Status: ✅ done · 🟡 partly done (with justification) · ⏳ planned (see ROADMAP) · ✖ out of scope for this release
+Status: ✅ done, 🟡 partly done (with justification), ✖ out of scope for this release
 
 | ID | Requirement (short) | Status | Where / how |
 |---|---|---|---|
-| FR-001 | Roles: taxpayer, accountant, admin | ✅ | Supabase Auth accounts. The role is decided by the database (an accountant needs the practice code) and enforced by Row Level Security (`supabase/schema.sql`, 17 attack tests). **Admin screen added 16 Nov:** edit agent instructions with version history, switch connectors per agent, AI performance dashboard, MCP address (`admin.html`, `supabase/admin.sql`, 20 more attack tests). |
+| FR-001 | Roles: taxpayer, accountant, admin | ✅ | Supabase Auth accounts. The role is decided by the database (an accountant needs the practice code) and enforced by Row Level Security (`supabase/schema.sql`, 17 attack tests). **Admin screen added 16 Nov:** edit agent instructions with version history, switch connectors per agent, AI performance tab, MCP address (`admin.html`, `supabase/admin.sql`, 20 more attack tests). |
 | FR-002 | JWT sessions, lockout, idle lock | 🟡 | JWT sessions (Supabase) with automatic refresh, and sign-out after 30 minutes idle. Supabase rate-limits failed logins; there's no custom 5-attempt lockout. |
 | FR-003 | PDF, image, CSV ingestion | ✅ | `extract.js`. XLSX is not supported yet. **New beyond Capstone 1:** import attachments from Gmail (read-only, user-selected, browser-direct, access revoked after; `gmail.js`). |
 | FR-004 | UUID, SHA-256, encrypted storage, queue | ✅ | SHA-256 fingerprint as the document ID with duplicate detection, plus an AES-256-GCM encrypted file vault (`vault.js`). |
@@ -34,7 +34,7 @@ Status: ✅ done · 🟡 partly done (with justification) · ⏳ planned (see RO
 | NFR-004 | Secrets separate from code | ✅ | Vercel environment variables. |
 | NFR-005 | 99.9% availability | 🟡 | Vercel hosting, plus fallback to on-device agents if the AI is down. |
 | NFR-007 | Plain-language errors | ✅ | Toasts and flags. |
-| NFR-008 | ≤45 s per document | ✅ | To be measured in the analysis report. |
+| NFR-008 | ≤45 s per document | ✅ | Measured on the live site with the AI performance tab: each cloud agent took about 1 to 1.5 seconds and the Review Agent about 5 seconds, well under 45 s per document. |
 | NFR-010 | Source lineage for every value | ✅ | "Source" chips. **16 Nov:** every figure shows validation checks (found in source, engines agree, rule, sense check, answers, approval). |
 | NFR-011 | Override with justification, audit | ✅ | Justification is required. The ledger records the field, old and new values, user, time and refs. |
 | NFR-012 | Immutable audit log, 12 months | ✅ | `audit_log` table: append-only (no update or delete for any user), with the SHA-256 chain computed by the database and `verify_audit_chain()`. Retention is the database's (no automatic deletion). |

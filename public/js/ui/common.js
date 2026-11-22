@@ -124,7 +124,7 @@ export async function saveAiSetting(key, value) {
   if (isCloud()) return cloudSaveSetting(key, value, getSession()?.name);
   localStorage.setItem('ll.aiSettings', JSON.stringify({ ...localJson('ll.aiSettings', {}), [key]: value }));
 }
-/** Records agent runs for the AI performance dashboard. Never stops the app if it fails. */
+/** Records agent runs for the AI performance tab. Never stops the app if it fails. */
 export async function logAiRuns(rows) {
   try {
     if (isCloud()) return await cloudLogRuns(rows);
