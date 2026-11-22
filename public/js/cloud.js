@@ -130,7 +130,8 @@ export async function rest(method, path, body, { prefer = 'return=representation
     ...(body !== undefined ? { body: JSON.stringify(body) } : {})
   });
   if (!res.ok) throw await errorFrom(res);
-  return res.status === 204 ? [] : res.json();
+  const text = await res.text(); // empty when Prefer: return=minimal
+  return text ? JSON.parse(text) : [];
 }
 
 // ------------------------------------------------------------------ returns
